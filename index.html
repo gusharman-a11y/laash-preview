@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAASH — Premium DIY Lash Extensions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     LAASH — homepage mockup
+     Design styled after Tanielle Jai: editorial, warm neutral,
+     lots of white space, elegant serif + clean sans.
+     Placeholder image blocks are labelled [IMAGE: ...] — swap
+     these for LAASH photography in the Shopify build.
+     ============================================================ */
+
+  :root{
+    /* Real Tanielle Jai (Atlas theme) tokens, adapted for LAASH */
+    --bone:        #ffffff;            /* page background — white */
+    --cream:       #f4f1ec;            /* soft warm tile/placeholder base */
+    --ink:         #503e30;            /* dark text / headings */
+    --body:        #766456;            /* body copy */
+    --mocha:       #3e2b20;            /* espresso — primary, dark tiles, buttons */
+    --taupe:       #9f9389;            /* muted text */
+    --line:        rgba(118,100,86,.18); /* hairlines (COLOR-A20-ish) */
+    --sale:        #9c4a32;            /* sale accent (warm, on-brand) */
+    --white:       #ffffff;
+    --radius:      8px;                /* buttons / inputs */
+    --serif: 'Cormorant', Georgia, serif;
+    --sans:  'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:var(--sans);
+    background:var(--bone);
+    color:var(--body);
+    font-weight:400;
+    font-size:14px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ display:block; max-width:100%; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  /* placeholder image helper -------------------------------- */
+  .ph{
+    position:relative;
+    background:linear-gradient(135deg, #ded5c6, #c8bcab);
+    display:flex; align-items:center; justify-content:center;
+    color:#7c6f5e; font-family:var(--sans); font-weight:400;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    text-align:center; padding:14px; overflow:hidden;
+  }
+  .ph.dark{ background:linear-gradient(135deg, #4a3f35, #2f271f); color:#b6a791; }
+  .ph.blue{ background:linear-gradient(150deg, #5a6b86, #38445c); color:#c5cedd; }
+  .ph span{ opacity:.85; max-width:80%; line-height:1.5; }
+  /* real photo fill — overrides the gradient placeholder */
+  .ph.img{ background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .ph.img span{ display:none; }
+
+  /* ===================== ANNOUNCEMENT BAR ===================== */
+  .announce{
+    background:var(--mocha); color:#efe9df;
+    font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+    overflow:hidden; white-space:nowrap;
+  }
+  .announce .track{
+    display:inline-block; padding:9px 0;
+    animation:marquee 24s linear infinite;
+  }
+  .announce .track span{ margin:0 26px; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ===================== HEADER ===================== */
+  header.site{
+    position:sticky; top:0; z-index:60;
+    background:var(--bone);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+    padding:20px 28px; max-width:1100px; margin:0 auto;
+  }
+  .nav .left{ display:flex; gap:26px; align-items:center; }
+  .nav .right{ display:flex; gap:24px; align-items:center; justify-content:flex-end; }
+  .navlink{
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink); transition:opacity .2s;
+  }
+  .navlink:hover{ opacity:.55; }
+  .logo{
+    font-family:var(--serif); font-weight:400; font-size:34px;
+    letter-spacing:.32em; text-transform:lowercase; text-align:center;
+    padding-left:.32em; /* optical centering for letter-spacing */
+  }
+  .icon-btn{ background:none; border:none; cursor:pointer; color:var(--ink); display:flex; }
+  .icon-btn svg{ width:21px; height:21px; }
+  .hamburger span{ display:block; width:22px; height:1.3px; background:var(--ink); margin:5px 0; }
+
+  @media(max-width:760px){
+    .nav .left .navlink{ display:none; }
+    .logo{ font-size:26px; letter-spacing:.26em; }
+  }
+
+  /* sticky join-the-club tab ----------------------------- */
+  .club-tab{
+    position:fixed; right:0; top:38%; z-index:55;
+    background:var(--mocha); color:#efe6d7;
+    writing-mode:vertical-rl; text-orientation:mixed;
+    padding:18px 9px; font-size:10px; letter-spacing:.22em;
+    text-transform:uppercase; cursor:pointer; border-radius:4px 0 0 4px;
+    box-shadow:-2px 2px 12px rgba(0,0,0,.12);
+  }
+  @media(max-width:760px){ .club-tab{ display:none; } }
+
+  /* ===================== HERO ===================== */
+  .hero{ position:relative; }
+  .hero .ph{ height:78vh; min-height:520px; }
+  .hero-copy{
+    position:absolute; left:7%; top:50%; transform:translateY(-50%);
+    color:var(--white); max-width:440px;
+  }
+  .hero-copy .script{
+    font-family:var(--serif); font-style:italic; font-weight:300;
+    font-size:clamp(40px, 6vw, 74px); line-height:1.04;
+    text-shadow:0 2px 28px rgba(0,0,0,.35);
+  }
+  .hero-cta{
+    position:absolute; left:50%; bottom:11%; transform:translateX(-50%);
+    color:var(--white); font-size:11px; letter-spacing:.24em;
+    text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,.7);
+    padding-bottom:5px; text-shadow:0 1px 12px rgba(0,0,0,.4);
+  }
+  .hero-dots{
+    position:absolute; right:6%; bottom:8%; display:flex; gap:8px;
+  }
+  .hero-dots i{ width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.5); display:block; }
+  .hero-dots i.on{ background:var(--white); }
+  .hero-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:rgba(255,255,255,.85); width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    font-family:var(--serif); font-size:22px; color:var(--ink);
+  }
+  .hero-arrow.l{ left:14px; } .hero-arrow.r{ right:14px; }
+
+  /* ===================== SECTION HEADING ===================== */
+  .sec-head{
+    text-align:center; font-family:var(--serif); font-weight:400;
+    font-size:clamp(28px,3.4vw,42px); letter-spacing:.04em;
+    margin:0 0 6px;
+  }
+  .sec-sub{
+    text-align:center; color:var(--taupe); font-size:11px;
+    letter-spacing:.2em; text-transform:uppercase; margin-bottom:38px;
+  }
+
+  /* ===================== PRODUCT ROW ===================== */
+  .products{ padding:78px 0 64px; position:relative; }
+  .prow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .card .imgwrap{ position:relative; }
+  .card .ph{ aspect-ratio:1/1; }
+  .badge{
+    position:absolute; top:12px; left:12px;
+    background:var(--ink); color:#fff; font-size:9.5px;
+    letter-spacing:.12em; text-transform:uppercase; padding:6px 10px;
+  }
+  .badge.right{ left:auto; right:12px; }
+  .badge.sale{ background:var(--sale); }
+  .badge.best{ background:#6b5d4b; }
+  .card h3{
+    font-family:var(--sans); font-weight:400; font-size:14px;
+    margin:16px 0 5px; letter-spacing:.02em;
+  }
+  .price{ font-size:13px; color:var(--ink); }
+  .price .was{ color:var(--taupe); text-decoration:line-through; margin-left:6px; font-size:12px; }
+  .meta{ color:var(--taupe); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+  .meta.sold{ font-style:italic; text-transform:none; letter-spacing:.04em; }
+  .prow-arrow{
+    position:absolute; top:42%; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background:var(--bone);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    font-family:var(--serif); font-size:20px; color:var(--ink);
+  }
+  .prow-arrow.l{ left:-6px; } .prow-arrow.r{ right:-6px; }
+
+  @media(max-width:900px){ .prow{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:480px){ .prow{ grid-template-columns:1fr 1fr; gap:14px; } }
+
+  /* ===================== COLLECTION TILES ===================== */
+  .tiles{ padding:30px 0 78px; }
+  .tile-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .tile{ position:relative; cursor:pointer; overflow:hidden; }
+  .tile .ph{ aspect-ratio:4/3; transition:transform .6s ease; }
+  .tile:hover .ph{ transform:scale(1.04); }
+  .tile-label{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-weight:400; color:#fff;
+    font-size:clamp(30px,4vw,52px); letter-spacing:.14em;
+    text-shadow:0 2px 22px rgba(0,0,0,.4); pointer-events:none;
+  }
+  @media(max-width:760px){ .tile-grid{ grid-template-columns:1fr; } }
+
+  /* ===================== EDITORIAL BAND ===================== */
+  .band .ph{ height:60vh; min-height:420px; }
+
+  /* ===================== TRUST BADGES ===================== */
+  .trust{ padding:62px 0; }
+  .trust-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:780px; margin:0 auto; }
+  .trust-item{ text-align:center; }
+  .trust-item .ic{
+    width:42px; height:42px; margin:0 auto 14px; border-radius:50%;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    color:var(--taupe);
+  }
+  .trust-item .ic svg{ width:20px; height:20px; }
+  .trust-item h4{ font-family:var(--sans); font-weight:500; font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:4px; }
+  .trust-item p{ color:var(--taupe); font-size:12px; max-width:200px; margin:0 auto; }
+  @media(max-width:680px){ .trust-grid{ grid-template-columns:1fr; gap:34px; } }
+
+  /* ===================== FOOTER ===================== */
+  footer.site{ background:#efe9df; border-top:1px solid var(--line); padding:64px 0 28px; }
+  .foot-grid{ display:grid; grid-template-columns:1fr 1.2fr 1.2fr; gap:46px; }
+  .foot-grid h5{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:18px; font-weight:500; }
+  .foot-links a{ display:block; color:var(--taupe); font-size:13px; padding:5px 0; transition:color .2s; }
+  .foot-links a:hover{ color:var(--ink); }
+  .foot-about p{ color:var(--taupe); font-size:13px; line-height:1.75; }
+  .club-title{ font-family:var(--serif); font-size:38px; letter-spacing:.08em; margin:6px 0 14px; }
+  .club-sub{ color:var(--taupe); font-size:13px; margin-bottom:16px; }
+  .signup{ display:flex; border-bottom:1px solid var(--ink); max-width:320px; }
+  .signup input{ flex:1; background:none; border:none; padding:9px 0; font-family:var(--sans); font-size:13px; color:var(--ink); outline:none; }
+  .signup button{ background:none; border:none; cursor:pointer; font-size:18px; color:var(--ink); }
+  .foot-bottom{ max-width:1100px; margin:48px auto 0; padding:22px 28px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  .foot-bottom .copy{ color:var(--taupe); font-size:11px; letter-spacing:.06em; }
+  .pay{ display:flex; gap:7px; flex-wrap:wrap; }
+  .pay span{ background:#fff; border:1px solid var(--line); border-radius:3px; font-size:9px; font-weight:500;
+    letter-spacing:.05em; color:var(--taupe); padding:5px 7px; }
+  .socials{ display:flex; gap:14px; }
+  .socials a svg{ width:17px; height:17px; color:var(--taupe); }
+  .socials a:hover svg{ color:var(--ink); }
+  @media(max-width:820px){ .foot-grid{ grid-template-columns:1fr; gap:34px; } }
+</style>
+</head>
+<body>
+
+  <!-- ===== ANNOUNCEMENT BAR ===== -->
+  <div class="announce">
+    <div class="track">
+      <span>✈ Free shipping on orders over $80 AUD</span>
+      <span>✈ Free shipping on orders over $80 AUD</span>
+      <span>✈ Free shipping on orders over $80 AUD</span>
+      <span>✈ Free shipping on orders over $80 AUD</span>
+      <span>✈ Free shipping on orders over $80 AUD</span>
+      <span>✈ Free shipping on orders over $80 AUD</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site">
+    <div class="nav">
+      <div class="left">
+        <button class="icon-btn hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        <a href="#" class="navlink">Shop</a>
+        <a href="#" class="navlink">Learn</a>
+        <a href="#" class="navlink">About</a>
+      </div>
+      <a href="#" class="logo">laash</a>
+      <div class="right">
+        <a href="#" class="navlink" aria-label="Search">Search</a>
+        <button class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== STICKY CLUB TAB ===== -->
+  <div class="club-tab">Join the Club</div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="ph img" style="background-image:linear-gradient(90deg,rgba(40,28,18,.55),rgba(40,28,18,.08)),url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1600&q=80');"><span>[ IMAGE: Hero ]</span></div>
+    <div class="hero-copy">
+      <div class="script">effortless<br>by design</div>
+    </div>
+    <a href="#" class="hero-cta">Shop the Lash Kit</a>
+    <div class="hero-arrow l">‹</div>
+    <div class="hero-arrow r">›</div>
+    <div class="hero-dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ===== PRODUCT ROW ===== -->
+  <section class="products">
+    <div class="wrap">
+      <div class="prow">
+
+        <article class="card">
+          <div class="imgwrap">
+            <span class="badge">Save $30 AUD</span>
+            <div class="ph img" style="background-image:url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80');"><span>[ IMAGE: The Starter Kit ]</span></div>
+          </div>
+          <h3>The Starter Kit — Everything You Need</h3>
+          <div class="price">$89.00 AUD <span class="was">$119.00 AUD</span></div>
+        </article>
+
+        <article class="card">
+          <div class="imgwrap">
+            <span class="badge best right">Best Seller</span>
+            <div class="ph img" style="background-image:url('https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&q=80');"><span>[ IMAGE: Natural Lash Cluster Set ]</span></div>
+          </div>
+          <h3>Natural Cluster Lashes</h3>
+          <div class="price">$45.00 AUD</div>
+          <div class="meta">3 styles available</div>
+        </article>
+
+        <article class="card">
+          <div class="imgwrap">
+            <span class="badge best right">Best Seller</span>
+            <div class="ph img" style="background-image:url('https://images.unsplash.com/photo-1503236823255-94609f598e71?w=800&q=80');"><span>[ IMAGE: Bond &amp; Sealer ]</span></div>
+          </div>
+          <h3>The Bond &amp; Sealer Duo</h3>
+          <div class="price">$52.00 AUD</div>
+          <div class="meta sold">Sold Out</div>
+        </article>
+
+        <article class="card">
+          <div class="imgwrap">
+            <span class="badge sale right">On Sale</span>
+            <div class="ph img" style="background-image:url('https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800&q=80');"><span>[ IMAGE: Application Tools ]</span></div>
+          </div>
+          <h3>Precision Application Tool</h3>
+          <div class="price">$29.00 AUD <span class="was">$39.00 AUD</span></div>
+        </article>
+
+      </div>
+      <div class="prow-arrow l">‹</div>
+      <div class="prow-arrow r">›</div>
+    </div>
+  </section>
+
+  <!-- ===== COLLECTION TILES ===== -->
+  <section class="tiles">
+    <div class="wrap">
+      <div class="tile-grid">
+        <div class="tile">
+          <div class="ph img" style="background-image:linear-gradient(rgba(40,28,18,.32),rgba(40,28,18,.32)),url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80');"><span>[ IMAGE: Lashes collection ]</span></div>
+          <div class="tile-label">LASHES</div>
+        </div>
+        <div class="tile">
+          <div class="ph img" style="background-image:linear-gradient(rgba(40,28,18,.32),rgba(40,28,18,.32)),url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80');"><span>[ IMAGE: Kits collection ]</span></div>
+          <div class="tile-label">KITS</div>
+        </div>
+        <div class="tile">
+          <div class="ph img" style="background-image:linear-gradient(rgba(40,28,18,.32),rgba(40,28,18,.32)),url('https://images.unsplash.com/photo-1526045478516-99145907023c?w=800&q=80');"><span>[ IMAGE: Tools collection ]</span></div>
+          <div class="tile-label">TOOLS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDITORIAL BAND ===== -->
+  <section class="band">
+    <div class="ph img" style="background-image:url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1600&q=80'); background-position:center 35%;"><span>[ IMAGE: Wide editorial ]</span></div>
+  </section>
+
+  <!-- ===== TRUST BADGES ===== -->
+  <section class="trust">
+    <div class="wrap">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h4>Lasts All Day</h4>
+          <p>Salon-quality wear from a 5-minute DIY application.</p>
+        </div>
+        <div class="trust-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 12h16"/><path d="M4 12a8 8 0 0 1 16 0"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h4>Afterpay Available</h4>
+          <p>Shop now, pay later — available on all orders.</p>
+        </div>
+        <div class="trust-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13h11V6H3zM14 9h4l3 4v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+          <h4>Free Shipping</h4>
+          <p>On all Australian orders over $80.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+
+        <div class="foot-links">
+          <h5>Customer Care</h5>
+          <a href="#">Track My Order</a>
+          <a href="#">Search</a>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="foot-about">
+          <h5>LAASH</h5>
+          <p>LAASH is a premium DIY lash extension brand created by a professional makeup artist with over 20 years in the beauty industry. Designed for effortless, salon-quality lashes you can apply yourself — at home, in minutes.</p>
+        </div>
+
+        <div class="foot-club">
+          <h5>Join Our Exclusive Mailing List</h5>
+          <div class="club-title">JOIN THE CLUB</div>
+          <div class="club-sub">Join for special offers, early access and all the latest…</div>
+          <form class="signup" onsubmit="return false">
+            <input type="email" placeholder="your-email@example.com" aria-label="Email">
+            <button aria-label="Subscribe">→</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="copy">© LAASH 2026 — Powered by Shopify</div>
+      <div class="pay">
+        <span>AMEX</span><span>APPLE&nbsp;PAY</span><span>G&nbsp;PAY</span><span>MASTERCARD</span><span>PAYPAL</span><span>SHOP&nbsp;PAY</span><span>VISA</span>
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 4v3a5 5 0 0 0 4 2v3a8 8 0 0 1-4-1v5a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V4z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7c-2 0-3.5 1.4-3.5 3.3 0 .9.4 1.7 1 2M11 21l1.5-6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
